@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Giáng Sinh An Lành</title>
+<meta name="claude:search" content="Trang chúc Giáng sinh động bằng tiếng Việt: cây thông hạt sáng xoay với dải xoắn và ngôi sao, cực quang, núi low-poly, tuyết, dây trang trí neon và lời chúc hiện dần. Animated Merry Christmas greeting card.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1030;--ink:#f3f0ff;--gold:#ffd470;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Playfair Display',serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#card{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:0;right:0;padding:0 14px;text-align:center;font-size:13px}
+.r{opacity:0;filter:blur(10px);translate:0 10px;transition:1.6s}
+.r.on{opacity:1;filter:none;translate:0}
+svg{display:block;margin:auto;width:100%;max-width:420px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #d58bff)}
+h1{font:400 clamp(2.4rem,11vw,4.4rem)/1.15 'Great Vibes',cursive;text-shadow:0 0 16px #a9b8ff}
+#who{font-style:italic;outline:none}
+h2{font-size:clamp(1.4rem,6vw,2.1rem);text-shadow:0 0 12px #c9b6ff99;margin-bottom:6px}
+#card p{line-height:1.75;text-shadow:0 1px 5px #000}
+#wish{position:fixed;translate:-50% 0;width:max-content;max-width:94vw;text-align:center;padding:8px 18px;border-radius:99px;background:#2b1d6bcc;border:1px solid #9d8cff;box-shadow:0 0 20px #7a6bff99;font-style:italic;font-size:clamp(12px,3.3vw,14px)}
+#wish.r.on{translate:-50% 0}
+nav{position:fixed;right:0;left:0;bottom:env(safe-area-inset-bottom,0px);padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+button{font:700 12px 'Playfair Display',serif;color:var(--ink);background:#0d123acc;border:1px solid #5661a8;border-radius:50%;width:42px;height:42px;padding:0;font-size:19px;cursor:pointer}
+#snd[aria-pressed="false"]{text-decoration:line-through;opacity:.7}
+#snd{border-color:var(--gold);box-shadow:0 0 10px #ffd47066}
+:focus-visible{outline:2px solid var(--gold)}
+@media(orientation:landscape){#card{left:50%;right:2%;top:3vh;text-align:left}#card h1,#card svg{text-align:center}nav{justify-content:flex-end}}
+@media(orientation:landscape) and (max-height:500px){#card{font-size:11px}h1{font-size:2rem}h2{font-size:1.2rem}#card svg{max-width:250px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main id="card">
+  <svg id="garland" class="r" viewBox="0 0 300 62" aria-hidden="true"></svg>
+  <h1 class="r">Merry Christmas</h1>
+  <p class="r" id="who" contenteditable="true" spellcheck="false" aria-label="Tên người nhận">Ngọc Quỳnh</p>
+  <h2 class="r">Giáng Sinh An Lành!</h2>
+  <p class="r">Giáng Sinh lạnh rồi, em nhớ giữ ấm và thương bản thân nhiều hơn nhé.</p>
+  <p class="r">Chuyện mình đã là kỷ niệm, anh vẫn trân trọng và mong em thật hạnh phúc.</p>
+  <p class="r">Chúc em luôn cười thật xinh, bình an và được yêu thương thật nhiều.</p>
+  <svg class="r" viewBox="0 0 300 40" aria-hidden="true">
+    <path stroke="#ff8fc8" stroke-width="5" d="M18 34V14q0-8 7-7t5 8M46 34V14q0-8-7-7t-5 8"/>
+    <path stroke="#7ff0d0" d="M80 22Q60 30 56 14Q72 8 80 22Q88 8 104 14Q100 30 80 22Q70 34 80 38Q90 34 80 22"/>
+    <path stroke="#9fe4ff" d="M128 8v24M118 14l20 12M138 14l-20 12M156 22v14M150 25l12 8M162 25l-12 8"/>
+    <path stroke="#ffd470" d="M180 30q4-3 4-12q8-10 16 0q0 9 4 12zM204 30q4-3 4-12q8-10 16 0q0 9 4 12z"/>
+    <path stroke="#ff8fc8" d="M204 11l-10-6v10zl10-6v10zM264 20h14v15h-14zM271 20v15M283 25h11v10h-11z"/>
+    <path stroke="#7ff0d0" d="M246 5l-9 11h5l-9 10h6l-9 9h32l-9-9h6l-9-10h5zM246 35v4"/>
+  </svg>
+</main>
+<div id="wish" class="r" aria-live="polite"></div>
+<nav>
+  <button id="again" aria-label="Xem lại" title="Xem lại">↻</button>
+  <button id="snd" aria-label="Nhạc" title="Nhạc" aria-pressed="false">♪</button>
+  <button id="full" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button>
+  <button id="calmB" aria-label="Giảm chuyển động" title="Giảm chuyển động">◐</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s), cv=$('#c'), g=cv.getContext('2d'), R=(a,b)=>a+Math.random()*(b-a);
+let W,H,cx,base,th,bg,sky,start=performance.now(),spin=0,last=0,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// dây trang trí
+let s='';
+for(let k=0;k<3;k++){const x=k*100;s+=`<path stroke="#b9a6ff" d="M${x} 4Q${x+50} 30 ${x+100} 4"/>`;
+  for(let i=1;i<9;i++){const t=i/9;s+=`<circle cx="${x+100*t}" cy="${9+52*t*(1-t)}" r="2.5" fill="${['#ff8fc8','#7ff0d0','#ffd470'][i%3]}"/>`}}
+const hat=(x,c)=>`<path stroke="${c}" fill="${c}55" d="M${x} 48q8-28 30-26q10 4 8 18l-7-9l-3 17z"/><path stroke="#fff" stroke-width="5" d="M${x} 50l29-1"/>`;
+const sock=(x,c)=>`<path stroke="${c}" fill="${c}55" d="M${x} 19h14v23q0 12-14 14q-10 0-7-9l7-6z"/><path stroke="#fff" stroke-width="4" d="M${x} 20h14"/>`;
+$('#garland').innerHTML=s+hat(18,'#ff6fc0')+sock(108,'#e58bff')+sock(184,'#9fc4ff')+hat(248,'#5fe0c8');
+
+const layer=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return[c,c.getContext('2d')]};
+const glow=c=>{const e=document.createElement('canvas');e.width=e.height=32;const x=e.getContext('2d'),q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(.25,c);q.addColorStop(1,'transparent');x.fillStyle=q;x.fillRect(0,0,32,32);return e};
+const dots=[glow('#dce8ffcc'),glow('#7fa8ffaa'),glow('#6ff0e0aa')];
+// cây thông 3D: cành, lá kim, tuyết đọng, đèn
+const needles=[],frost=[],bulb=['#ffb845','#ffb845','#ff4d62','#4fd4ff'].map(glow);
+for(let i=0;i<150;i++){
+  const u=.04+.9*Math.pow((i+Math.random())/150,.8),az=i*2.39996+R(-.2,.2),L=(.08+.92*u)*R(.76,1.08);
+  for(let j=0;j<34;j++){
+    const s=j/34+R(0,.03),side=j%2?1:-1,r=L*s,a=az+side*R(0,.24)*L*(1-s*.7)/(r+.12),y=u+L*(.09*Math.sin(s*2.4)-.05*s*s*s)+R(-.006,.006);
+    needles.push({u,a,r,y,s,da:side*R(.03,.1)/(r+.2),dr:R(.02,.07),dy:R(-.004,.024)});
+    if(s>.55&&Math.random()<.16)frost.push({u,a,r:r+.02,y:y-.008,s:R(2,5.5)});
+  }
+}
+const lights=Array.from({length:120},(_,i)=>{const u=.1+.84*Math.sqrt(Math.random());return{u,a:R(0,6.28),r:(.08+.92*u)*R(.7,.96),y:u+R(0,.05),c:i%4,p:R(0,6)}});
+const snow=Array.from({length:180},()=>({x:R(0,1),y:R(0,1),s:R(2,7),v:R(.01,.05)}));
+
+function build(){
+  W=innerWidth;H=innerHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+  if(W>H){cx=W*.3;base=H*.77;th=H*.67}else{cx=W/2;base=H-150;th=Math.max(160,base-$('#card').getBoundingClientRect().bottom-14)}
+  let x;[bg,x]=layer();
+  const q=x.createLinearGradient(0,0,0,H);q.addColorStop(0,'#0a0c26');q.addColorStop(.55,'#172266');q.addColorStop(1,'#080b22');x.fillStyle=q;x.fillRect(0,0,W,H);
+  // núi low-poly
+  const hz=base-th*.06, amp=Math.min(H*.2,th*.4), n=10, pts=[];
+  for(let i=0;i<=n;i++)pts.push([i*W/n+R(-15,15)*(i%n?1:0),hz-amp*(i%2?R(.55,1):R(.15,.5))]);
+  const tri=(a,b,c)=>{x.fillStyle=`hsl(${R(214,228)} ${R(55,70)}% ${R(22,45)}%)`;x.strokeStyle=x.fillStyle;x.beginPath();x.moveTo(...a);x.lineTo(...b);x.lineTo(...c);x.closePath();x.fill();x.stroke()};
+  for(let i=0;i<n;i++){const a=pts[i],b=pts[i+1],l=[i*W/n,hz],r=[(i+1)*W/n,hz],m=[(a[0]+b[0])/2+R(-10,10),hz-amp*R(.1,.3)];tri(a,b,m);tri(a,m,l);tri(b,r,m);tri(l,m,r)}
+  // cực quang
+  [sky,x]=layer();
+  for(let i=-40;i<W+40;i+=3){const w=Math.sin(i/90)+Math.sin(i/37),y=H*.2+w*H*.035,h=H*R(.1,.22),c=Math.sin(i/130)>0?'40,230,190':'150,100,255';
+    const a=x.createLinearGradient(0,y-h,0,y+40);a.addColorStop(0,`rgba(${c},0)`);a.addColorStop(.75,`rgba(${c},${R(.08,.22)+w*.03})`);a.addColorStop(1,`rgba(${c},0)`);x.fillStyle=a;x.fillRect(i,y-h,4,h+40)}
+}
+
+const clamp=v=>Math.max(0,Math.min(1,v));
+function drawTree(t,ms,wide,top,grow){
+  const X=(a,r)=>cx+Math.cos(a+spin)*r*wide,Y=(a,r,y)=>top+y*th+Math.sin(a+spin)*r*wide*.2;
+  g.globalCompositeOperation='source-over';g.lineCap='round';
+  const col=['#0d2a3c','#1a4a5c','#12465a','#2c7a78','#1f6b6a','#8fd6c4'],path=col.map(()=>new Path2D());
+  for(const n of needles){
+    if(1-n.u>grow)continue;
+    const z=Math.sin(n.a+spin),p=path[(z<-.35?0:z<.4?2:4)+(n.s>.6?1:0)],sway=Math.sin(ms/900+n.u*7)*.012*n.s;
+    p.moveTo(X(n.a+sway,n.r),Y(n.a,n.r,n.y));p.lineTo(X(n.a+n.da+sway,n.r+n.dr),Y(n.a+n.da,n.r+n.dr,n.y+n.dy));
+  }
+  g.lineWidth=Math.max(1,th*.0032);
+  path.forEach((p,i)=>{g.strokeStyle=col[i];g.stroke(p)});
+  g.globalCompositeOperation='lighter';
+  for(const f of frost){if(1-f.u>grow)continue;g.globalAlpha=.45+.4*Math.sin(f.a+spin);g.drawImage(dots[0],X(f.a,f.r)-f.s/2,Y(f.a,f.r,f.y)-f.s/2,f.s,f.s)}
+  for(const l of lights){if(1-l.u>grow)continue;const s=th*.028*(1+.3*Math.sin(ms/260+l.p));g.globalAlpha=Math.max(.12,.6+.4*Math.sin(l.a+spin))*(.75+.25*Math.sin(ms/340+l.p*3));g.drawImage(bulb[l.c],X(l.a,l.r)-s/2,Y(l.a,l.r,l.y)-s/2,s,s)}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  for(let i=0;i<16;i++){const u=.22+i*.047,a=i*2.4,r=(.08+.92*u)*.82;
+    if(Math.sin(a+spin)<0||t<5+i*.12)continue;
+    const x=X(a,r),y=Y(a,r,u+.03),q=Math.max(3,th*.015),c=['#e0a526','#c81e3c','#2b7bd6'][i%3],gr=g.createRadialGradient(x-q*.35,y-q*.4,q*.1,x,y,q);
+    gr.addColorStop(0,'#fff');gr.addColorStop(.3,c);gr.addColorStop(1,'#14081e');g.fillStyle=gr;g.beginPath();g.arc(x,y,q,0,6.29);g.fill();
+    g.fillStyle='#d9c48a';g.fillRect(x-q*.25,y-q*1.3,q*.5,q*.4)}
+}
+function ribbon(front,p,wide){
+  g.lineWidth=front?2.2:1;g.strokeStyle=front?'#f4f7ff':'#aab8ff55';g.shadowColor='#bcd0ff';g.shadowBlur=front?12:0;
+  g.beginPath();let pen=false;
+  for(let i=0;i<=p*320;i++){const u=i/320,t=1-u*.95,a=u*34+spin,z=Math.sin(a),r=wide*(t*1.12+.02),X=cx+Math.cos(a)*r,Y=base-th+t*th*.9+z*r*.2;
+    if((z>0)===front){pen?g.lineTo(X,Y):g.moveTo(X,Y);pen=true}else pen=false}
+  g.stroke();g.shadowBlur=0;
+}
+
+function draw(ms){
+  const t=(ms-start)/1000, dt=Math.min(.05,(ms-last)/1000);last=ms;
+  if(!calm)spin+=dt*.55;
+  g.drawImage(bg,0,0);
+  g.globalCompositeOperation='screen';
+  g.drawImage(sky,calm?0:Math.sin(ms/3100)*30,0);
+  g.globalAlpha=.6;g.drawImage(sky,calm?0:Math.cos(ms/4300)*45,8);g.globalAlpha=1;
+  g.globalCompositeOperation='lighter';
+  for(const f of snow){if(!calm)f.y=(f.y+f.v*dt*2)%1;g.drawImage(dots[0],f.x*W+Math.sin(ms/1100+f.s)*8,f.y*H,f.s,f.s)}
+  const wide=Math.min(th*.3,W*.36), grow=clamp(t/5), top=base-th;
+  // quầng sáng và vòng dưới hộp quà
+  g.strokeStyle='#8f9cff66';g.lineWidth=1;
+  for(const k of[.8,1.15+.05*Math.sin(ms/500)]){g.beginPath();g.ellipse(cx,base+14,wide*k,wide*k*.17,0,0,6.29);g.stroke()}
+  g.globalAlpha=.55;g.drawImage(dots[1],cx-wide,base-wide*.25,wide*2,wide*.7);g.globalAlpha=1;
+  ribbon(false,clamp((t-2.5)/4),wide);
+  drawTree(t,ms,wide,top,grow);
+  ribbon(true,clamp((t-2.5)/4),wide);
+  // hộp quà
+  const b=Math.max(30,th*.09);
+  g.shadowColor='#cdd8ff';g.shadowBlur=30;g.fillStyle='#f6f8ff';g.fillRect(cx-b/2,base-b*.35,b,b*.6);g.fillRect(cx-b*.57,base-b*.55,b*1.14,b*.22);g.shadowBlur=0;
+  g.fillStyle='#9fb0ff';g.fillRect(cx-b*.07,base-b*.55,b*.14,b*.8);
+  // ngôi sao
+  const st=clamp((t-6)/1);
+  if(st){const r=Math.max(10,th*.038)*st*(1+.06*Math.sin(ms/260));g.fillStyle='#fff';g.shadowColor='#e4dcff';g.shadowBlur=28;g.beginPath();
+    for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;g.lineTo(cx+Math.cos(a)*q,top+Math.sin(a)*q)}g.fill();g.shadowBlur=0}
+  if(st){const h=th*.13*(1+.12*Math.sin(ms/400));g.globalCompositeOperation='lighter';g.globalAlpha=.55*st;g.drawImage(dots[0],cx-h,top-h,h*2,h*2);g.fillStyle='#fff';g.fillRect(cx-h,top-.5,h*2,1);g.fillRect(cx-.5,top-h,1,h*2);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  // phản chiếu trên băng
+  const d=cv.width/W,sw=wide*2.4,sh=th*.28,sx=cx-sw/2,edge=base+18;
+  g.save();g.globalAlpha=.16;g.translate(0,edge*2);g.scale(1,-1);g.drawImage(cv,sx*d,(edge-sh)*d,sw*d,sh*d,sx,edge-sh,sw,sh);g.restore();
+  requestAnimationFrame(draw);
+}
+
+// trình tự hiện chữ giống video
+const items=[...document.querySelectorAll('.r')], wish=$('#wish');
+const times=[9,7,8.3,8.6,9.8,10.8,11.8,12.8,15];
+const wishes=['Mong mọi điều ước của em sẽ thành hiện thực 🎄','Chúc em một mùa Giáng Sinh thật ấm áp nhé ✨','Chúc em luôn bình an và hạnh phúc 🎁'];
+let timers=[];
+function play(){
+  timers.forEach(clearTimeout);items.forEach(e=>e.classList.remove('on'));
+  start=performance.now();let w=0;
+  const next=()=>{wish.classList.remove('on');timers.push(setTimeout(()=>{wish.textContent=wishes[w++%3];wish.style.left=Math.min(Math.max(cx,170),W-170)+'px';wish.style.top=base+b()+'px';wish.classList.add('on')},800),setTimeout(next,6000))};
+  const b=()=>24;
+  timers=items.slice(0,8).map((e,i)=>setTimeout(()=>e.classList.add('on'),times[i]*1000));
+  timers.push(setTimeout(next,times[8]*1000));
+}
+
+// nhạc hộp: Jingle Bells
+let ac,loop,playing=false;
+function tune(){
+  const f={C:1047,D:1175,E:1319,F:1397,G:1568};let t=ac.currentTime+.1;
+  for(const n of 'E1 E1 E2 E1 E1 E2 E1 G1 C1 D1 E4 F1 F1 F1 F1 F1 E1 E1 E1 E1 D1 D1 E1 D2 G2'.split(' ')){
+    const o=ac.createOscillator(),v=ac.createGain(),d=n[1]*.3;
+    o.frequency.value=f[n[0]];v.gain.setValueAtTime(.12,t);v.gain.exponentialRampToValueAtTime(.001,t+d+.3);
+    o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+.35);t+=d}
+  loop=setTimeout(tune,(t-ac.currentTime+1)*1000);
+}
+function sound(on){
+  playing=on;$('#snd').setAttribute('aria-pressed',on);
+  clearTimeout(loop);if(ac){ac.close();ac=null}
+  if(on)try{ac=new(window.AudioContext||window.webkitAudioContext)();tune()}catch(e){}
+}
+addEventListener('click',e=>{if(!ac&&!playing&&!e.target.closest('button,#who'))sound(true)},{once:true});
+$('#snd').onclick=()=>sound(!playing);
+$('#again').onclick=play;
+$('#calmB').onclick=()=>{calm=!calm;$('#calmB').textContent=calm?'◑':'◐'};
+if(!document.fullscreenEnabled)$('#full').hidden=true;
+$('#full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+try{const n=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');if(n)$('#who').textContent=n.slice(0,24)}catch(e){}
+addEventListener('resize',build);
+build();play();requestAnimationFrame(draw);
+document.fonts&&document.fonts.ready.then(build);
+</script>
+</body>
+</html>
